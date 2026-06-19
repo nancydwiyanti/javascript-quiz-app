@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App</title>
+</head>
+<body>
+    <h1>JavaScript Quiz</h1>
+
+    <h2 id="pertanyaan"></h2>
+
+    <div id="pilihan"></div>
+
+    <button id="btnJawab" onclick="cekJawaban()">Jawab</button>
+    <button id="btnRestart" onclick="restartQuiz()" style="display:none;">Main Lagi</button>
+
+    <h3 id="hasil"></h3>
+    <h3 id="skor">Skor: 0</h3>
+    
+
+    <script>
+        let skor = 0;
+        let quiz = [
+            {
+                pertanyaan: "Apa kepanjangan HTML",
+                pilihan: ["Hyper Text Markup Language", "High Text Machine Language", "Hyper Tool Markup Language"
+                ],
+                jawaban: "Hyper Text Markup Language"
+            },
+            {
+                pertanyaan: "CSS digunakan untuk?",
+                pilihan: [
+                    "Styling website",
+                    "Database",
+                    "Backend"
+                ],
+                jawaban: "Styling website"
+            },
+            {
+                pertanyaan: "JavaScript digunakan untuk?",
+                pilihan: [
+                        "Interaktivitas website",
+                        "Menyimpan database",
+                        "Hosting"
+                ],
+                jawaban: "Interaktivitas website"
+            }
+        ];
+        let nomorSoal = 0;
+        function tampilkanSoal() {
+            let soal = quiz[nomorSoal];
+                    document.getElementById("pertanyaan").textContent = soal.pertanyaan;
+
+            let pilihanDiv = document.getElementById("pilihan");
+            pilihanDiv.innerHTML = "";
+
+            soal.pilihan.forEach((opsi) => {
+                pilihanDiv.innerHTML += 
+                `
+                <label>
+                    <input type="radio"
+                           name="jawaban"
+                           value="${opsi}">
+                           ${opsi}
+                </label>
+                <br>
+                `;
+            });
+        }
+        function cekJawaban() {
+            let pilihan = document.querySelector('input[name="jawaban"]:checked');
+
+            if (!pilihan) {
+                alert("Pilihan jawaban terlebih dahulu");
+                return;
+            }
+
+            let jawabanUser = pilihan.value;
+
+            if (jawabanUser === quiz[nomorSoal].jawaban) {
+                skor++;
+
+                    document.getElementById("hasil").textContent = "✅ Jawaban Benar!";
+                
+                } else {
+                    document.getElementById("hasil").textContent = "❌ Jawaban Salah!";
+                }
+                    document.getElementById("skor").textContent = "Skor: " + skor;
+
+                nomorSoal++;
+
+                if (nomorSoal < quiz.length) {
+                    tampilkanSoal();
+                } else {
+                    let nilai = ((skor / quiz.length) * 100).toFixed(0);
+                    document.getElementById("pertanyaan").textContent = "🎉 Quiz selesai";
+                    document.getElementById("pilihan").innerHTML= "";
+
+                    document.getElementById("hasil").innerHTML = "🎉 Nilai Akhir: " + skor + " dari " + quiz.length + "<br>Persentase: " + nilai + "%";
+                    document.getElementById("btnJawab").style.display = "none";
+                    document.getElementById("btnRestart").style.display = "inline";
+                }
+        }
+        function restartQuiz() {
+            skor = 0;
+            nomorSoal = 0;
+
+                document.getElementById("hasil").textContent = "";
+                document.getElementById("skor").textContent = "Skor: 0";
+
+                document.getElementById("btnJawab").style.display = "inline";
+                document.getElementById("btnRestart").style.display = "none";
+
+        tampilkanSoal();
+    }
+        tampilkanSoal();
+    </script>
+</body>
+</html>
